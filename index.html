@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #ff7aa2, #ff4d6d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* BACKGROUND PINK HEARTS */
+.bg-heart {
+  position: absolute;
+  font-size: 80px;
+  opacity: 0.08;
+  animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translateY(120vh) rotate(0deg); }
+  to { transform: translateY(-140vh) rotate(360deg); }
+}
+
+/* WHITE FLOATING HEARTS */
+.heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 22px;
+  color: white;
+  opacity: 0.9;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-130vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 40px 45px;
+  border-radius: 20px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  z-index: 10;
+  transition: all 0.8s ease;
+}
+
+.card.expand {
+  transform: scale(1.05);
+}
+
+/* TEXT */
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 20px;
+}
+
+/* BUTTONS */
+.buttons {
+  position: relative;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.2s ease, opacity 0.5s ease;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+}
+
+/* LETTER */
+#letter {
+  display: none;
+  margin-top: 25px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #444;
+  animation: letterFade 1.5s ease forwards;
+}
+
+#letter span {
+  color: #ff4d6d;
+  font-weight: 600;
+}
+
+@keyframes letterFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Big background hearts -->
+<script>
+for (let i = 0; i < 6; i++) {
+  const bg = document.createElement("div");
+  bg.className = "bg-heart";
+  bg.innerHTML = "❤️";
+  bg.style.left = Math.random() * 100 + "vw";
+  bg.style.animationDuration = (18 + Math.random()*10) + "s";
+  document.body.appendChild(bg);
+}
+</script>
+
+<div class="card" id="card">
+  <h1>Will you be my Valentine? ❤️</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div id="letter">
+    Dear <span>Pratikshya</span>,<br><br>
+
+    You became my calm without trying,<br>
+    my chaos without meaning to,<br>
+    and somehow my home in the middle of everything.<br><br>
+
+    Since <span>15 June 2024, 12:09 AM</span>,<br>
+    you’ve been more than a date on a clock.<br>
+    You’re my comfort, my laughter,<br>
+    and my favorite thought when the day gets heavy.<br><br>
+
+    My chocolate 🍫,<br>
+    I don’t just choose you today.<br>
+    I choose you in all the quiet tomorrows too.
+  </div>
+</div>
+
+<script>
+/* WHITE HEARTS */
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "🤍";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (2.5 + Math.random() * 1.5) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+}
+setInterval(createHeart, 250);
+
+/* NO BUTTON ESCAPE */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 220 - 110;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+/* YES CLICK */
+const yesBtn = document.getElementById("yes");
+const buttons = document.getElementById("buttons");
+const letter = document.getElementById("letter");
+const card = document.getElementById("card");
+
+yesBtn.addEventListener("click", () => {
+  buttons.style.opacity = "0";
+  setTimeout(() => buttons.style.display = "none", 500);
+
+  card.classList.add("expand");
+  letter.style.display = "block";
+});
+</script>
+
+</body>
+</html>
